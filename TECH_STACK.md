@@ -11,10 +11,12 @@ This document records the technology choices for the Threat Intelligence Feed In
 | Database driver | Motor | Async MongoDB access from FastAPI and ingestion jobs | Open source |
 | HTTP client | httpx | Async provider requests and timeout handling | Open source |
 | Scheduler | APScheduler | Periodic feed ingestion without Celery or Redis | Runs in the application process |
-| Dashboard | Streamlit | Python-only SOC dashboard | No separate JavaScript build |
-| Configuration | python-dotenv | Loads local `.env` settings | Secrets remain outside Git |
+| Dashboard | Streamlit | Python-only SOC dashboard (`.streamlit/config.toml` dark theme) | No separate JavaScript build |
+| Dashboard Client | requests | Synchronous REST calls from Streamlit to FastAPI | Respects env vars & `st.secrets` |
+| Configuration | python-dotenv | Loads local `.env` settings & cloud env vars (`CORS_ORIGINS`, `ADMIN_SYNC_KEY`) | Secrets remain outside Git |
 | Exports | stix2 and Python CSV support | STIX 2.1 JSON and CSV output | Uses open formats |
-| Testing | pytest and pytest-asyncio | Unit and async integration tests | Runs locally |
+| Containerization | Docker & Docker Compose | Single-command local orchestration & PaaS `$PORT` deployment | Free container runtimes |
+| CI & Testing | pytest, pytest-asyncio & GitHub Actions | Isolated unit/async integration tests on every push | Zero live API quota usage |
 
 ## Provider Scope
 

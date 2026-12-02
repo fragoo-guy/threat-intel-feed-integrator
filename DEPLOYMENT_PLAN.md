@@ -1,4 +1,4 @@
-# 🚀 Zero-Cost Live Deployment Plan (`\$0/Month`, No Credit Card)
+# 🚀 Zero-Cost Live Deployment Plan (`$0/Month`, No Credit Card)
 
 This guide walks step-by-step through deploying **Threat Intelligence Feed Integrator & SOC Platform** from `localhost` to a **100% free, publicly accessible live web application** using free-forever / no-credit-card cloud tiers.
 
@@ -48,10 +48,10 @@ flowchart TD
 
 | Layer | Provider | Tier & Cost | Credit Card Required? | Public URL / Role |
 |---|---|---|---|---|
-| **Frontend UI** | **Streamlit Community Cloud** | Free Forever (`\$0/mo`) | ❌ No | `https://<your-app>.streamlit.app` |
-| **Backend API** | **Render** *(or Koyeb / Hugging Face)* | Free Web Service (`\$0/mo`) | ❌ No | `https://<your-api>.onrender.com` |
-| **Database** | **MongoDB Atlas** | `M0` Sandbox (`\$0/mo`, 512 MB) | ❌ No | Persistent cloud storage (`mongodb+srv://...`) |
-| **CI/CD Pipeline** | **GitHub Actions** | Free Public Repo (`\$0/mo`) | ❌ No | Automated `pytest` check on every push |
+| **Frontend UI** | **Streamlit Community Cloud** | Free Forever (`$0/mo`) | ❌ No | `https://<your-app>.streamlit.app` |
+| **Backend API** | **Render** *(or Koyeb / Hugging Face)* | Free Web Service (`$0/mo`) | ❌ No | `https://<your-api>.onrender.com` |
+| **Database** | **MongoDB Atlas** | `M0` Sandbox (`$0/mo`, 512 MB) | ❌ No | Persistent cloud storage (`mongodb+srv://...`) |
+| **CI/CD Pipeline** | **GitHub Actions** | Free Public Repo (`$0/mo`) | ❌ No | Automated `pytest` check on every push |
 
 > **Alternative 100% Free Option (Single Service):** If you want both UI and API in a single host, **Hugging Face Spaces (Docker SDK, Free CPU Basic)** gives 2 vCPU + 16 GB RAM without sleeping as aggressively as Render — it just runs a combined startup script (`uvicorn` on `127.0.0.1:8000` + `streamlit` on port `7860`). The **Render + Streamlit Cloud** split below is cleaner because it matches your existing decoupled architecture.
 
@@ -98,15 +98,16 @@ flowchart LR
 
 ---
 
-### Step 0: Pre-Deployment Code & Security Hardening (In Repo)
+### Step 0: Pre-Deployment Code & Security Hardening (In Repo — ✅ Completed)
 
-Before exposing the API to the public internet, complete these quick updates locally and push to GitHub:
+All repository-level code and security preparations are already implemented and pushed:
 
-- [ ] **Pin `requests` in `requirements.txt`** so Streamlit Cloud and clean containers explicitly install it (`dashboard/api_client.py` imports `requests`).
-- [ ] **Enforce Dark Theme globally** by creating `.streamlit/config.toml` so visitors with light-mode OS settings still get the SOC dark theme.
-- [ ] **Support Dynamic `$PORT` in `Dockerfile` / Start Command** because Render injects a dynamic `PORT` environment variable instead of fixed `8000`.
-- [ ] **Protect `POST /api/v1/feeds/{provider}/sync`** with an optional `ADMIN_SYNC_KEY` header check (or read-only public mode) so internet bots cannot drain your OTX/VirusTotal/AbuseIPDB API quotas.
-- [ ] **Restore `.github/workflows/ci.yml`** (currently `0` bytes after an earlier commit) so CI badges and checks run on every push.
+- [x] **Pin `requests` in `requirements.txt`** so Streamlit Cloud and clean containers explicitly install it (`dashboard/api_client.py` imports `requests`).
+- [x] **Enforce Dark Theme globally** via `.streamlit/config.toml` so visitors with light-mode OS settings still get the SOC dark theme.
+- [x] **Support Dynamic `$PORT` in `Dockerfile`** (`--port ${PORT:-8000}` + `HEALTHCHECK`) because Render/Koyeb inject a dynamic `PORT` environment variable.
+- [x] **Protect `POST /api/v1/feeds/{provider}/sync`** with `ADMIN_SYNC_KEY` (`X-Admin-Key` header verification via `hmac.compare_digest`) so public visitors cannot drain OTX/VirusTotal/AbuseIPDB quotas.
+- [x] **Support `CORS_ORIGINS` & Streamlit `st.secrets`** in `app/main.py` and `dashboard/api_client.py`.
+- [x] **Restore `.github/workflows/ci.yml`** so automated CI (`pytest -v`) runs on every push and PR.
 
 <details>
 <summary><strong>Click to expand exact snippets for Step 0</strong></summary>
@@ -173,7 +174,7 @@ instead of `MongoDB initial connection deferred or unavailable`.
   - **Runtime**: `Python 3` *(faster deploys than Docker)* **or** `Docker`
   - **Build Command** *(if Python 3)*: `pip install -r requirements.txt`
   - **Start Command**: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
-  - **Instance Type**: **Free** (`\$0 / month`)
+  - **Instance Type**: **Free** (`$0 / month`)
 - [ ] Open **Advanced** $\to$ **Health Check Path**: `/health`
 - [ ] Add **Environment Variables** in Render:
 
@@ -215,7 +216,7 @@ instead of `MongoDB initial connection deferred or unavailable`.
 
 - [ ] Open your live URL `https://threat-intel-soc.streamlit.app` in an **Incognito browser window**.
 - [ ] Confirm sidebar shows `FastAPI Backend: Online` (green), metrics load, charts render, MITRE ATT&CK® cards appear, Suricata rules generate, and CSV/STIX downloads work.
-- [ ] **Keep Backend Warm (Optional Free)**: Render free tier spins down after 15 minutes of no traffic (taking ~30–45s to wake up). You can set up a free **UptimeRobot** ([https://uptimerobot.com](https://uptimerobot.com)) HTTP monitor pinging `https://threat-intel-api.onrender.com/health` every 14 minutes (`\$0/mo`), OR simply note in your README that initial cold start takes ~30s.
+- [ ] **Keep Backend Warm (Optional Free)**: Render free tier spins down after 15 minutes of no traffic (taking ~30–45s to wake up). You can set up a free **UptimeRobot** ([https://uptimerobot.com](https://uptimerobot.com)) HTTP monitor pinging `https://threat-intel-api.onrender.com/health` every 14 minutes (`$0/mo`), OR simply note in your README that initial cold start takes ~30s.
 - [ ] Update your GitHub repository **About $\to$ Website** field and add a **Live Demo** badge at the top of `README.md`!
 
 ---

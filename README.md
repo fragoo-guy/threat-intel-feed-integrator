@@ -146,6 +146,10 @@ docker compose up -d
    streamlit run dashboard/app.py
    ```
 
+### Option C: Zero-Cost Cloud Deployment (`$0/Month`)
+
+Want to host the API and dashboard publicly on free tiers (MongoDB Atlas `M0` + Render + Streamlit Community Cloud)? Follow the step-by-step guide in [`DEPLOYMENT_PLAN.md`](DEPLOYMENT_PLAN.md).
+
 ---
 
 ## API Endpoints Reference
