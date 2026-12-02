@@ -61,10 +61,13 @@ app = FastAPI(
 )
 
 # CORS middleware for Streamlit and external SOC tool access
+raw_cors_origins = os.getenv("CORS_ORIGINS", "*").strip()
+cors_origins = [origin.strip() for origin in raw_cors_origins.split(",") if origin.strip()] or ["*"]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=cors_origins,
+    allow_credentials=cors_origins != ["*"],
     allow_methods=["*"],
     allow_headers=["*"],
 )

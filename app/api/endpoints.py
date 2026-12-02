@@ -1,5 +1,7 @@
+import hmac
+import os
 from typing import Any
-from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
+from fastapi import APIRouter, Depends, Header, HTTPException, Query, Response, status
 from fastapi.responses import JSONResponse
 
 from app.api.deps import get_feed_scheduler, get_ioc_repo
@@ -73,9 +75,17 @@ async def get_ioc_detail(
 @router.post("/feeds/{provider}/sync", tags=["Ingestion"])
 async def trigger_feed_sync(
     provider: str,
+    x_admin_key: str | None = Header(default=None, alias="X-Admin-Key"),
     scheduler: ThreatFeedScheduler = Depends(get_feed_scheduler),
 ) -> dict[str, Any]:
     """Trigger an immediate on-demand ingestion run for a specific feed adapter."""
+    expected_admin_key = os.getenv("ADMIN_SYNC_KEY", "").strip()
+    if expected_admin_key and not hmac.compare_digest(x_admin_key or "", expected_admin_key):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Valid X-Admin-Key header is required to trigger feed sync.",
+        )
+
     valid_providers = {"otx", "abuseipdb", "virustotal"}
     prov = provider.strip().lower()
     if prov not in valid_providers:

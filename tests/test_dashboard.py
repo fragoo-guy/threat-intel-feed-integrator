@@ -122,3 +122,19 @@ def test_generate_suricata_rule_domain() -> None:
     assert 'alert dns any any -> any any' in rule
     assert 'content:"malicious-c2.com"' in rule
     assert 'sid:1000002' in rule
+
+
+def test_client_trigger_sync_sends_admin_header() -> None:
+    client = ThreatIntelAPIClient("http://testserver", admin_key="my-secret")
+    mock_resp = MagicMock()
+    mock_resp.status_code = 200
+    mock_resp.json.return_value = {"provider": "otx", "result": {"status": "success"}}
+
+    with patch("requests.post", return_value=mock_resp) as mock_post:
+        res = client.trigger_sync("otx")
+        assert res is not None
+        mock_post.assert_called_once_with(
+            "http://testserver/api/v1/feeds/otx/sync",
+            headers={"X-Admin-Key": "my-secret"},
+            timeout=30.0,
+        )

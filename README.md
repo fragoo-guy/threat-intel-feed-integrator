@@ -164,7 +164,7 @@ docker compose up -d
 
 ## Automated Testing
 
-The platform includes a comprehensive test suite (46 unit and integration tests) verifying domain models, adapters, normalization, deduplication, tagging, API routes, and dashboard utilities with zero live API quota consumption:
+The platform includes a comprehensive test suite (48 unit and integration tests) verifying domain models, adapters, normalization, deduplication, tagging, API routes, and dashboard utilities with zero live API quota consumption:
 
 ```powershell
 pytest -v
@@ -178,6 +178,7 @@ pytest -v
 ├── .github/
 │   ├── assets/          # Demo walkthrough GIF and SOC dashboard screenshots
 │   └── workflows/       # Automated CI/CD GitHub Actions pipeline
+├── .streamlit/          # Enforced dark SOC theme configuration
 ├── app/
 │   ├── api/             # FastAPI routers, endpoints, and dependency injection
 │   ├── db/              # Motor async client, MongoDB repository & indexes
@@ -191,7 +192,8 @@ pytest -v
 │   ├── api_client.py    # Decoupled HTTP API client
 │   ├── mitre.py         # MITRE ATT&CK® mapping and Suricata NIDS rule generator
 │   └── app.py           # Streamlit SOC Analyst operations dashboard
-├── tests/               # 46 isolated pytest unit and integration tests
+├── tests/               # 48 isolated pytest unit and integration tests
+├── DEPLOYMENT_PLAN.md   # Zero-cost live cloud deployment roadmap
 ├── docker-compose.yml   # Multi-service container orchestration
 ├── Dockerfile           # Optimized Python 3.11 container definition
 ├── requirements.txt     # Pinned production dependencies

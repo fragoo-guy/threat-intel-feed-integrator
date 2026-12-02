@@ -179,3 +179,21 @@ def test_export_stix(client: TestClient) -> None:
     assert len(bundle["objects"]) == 1
     assert bundle["objects"][0]["type"] == "indicator"
     assert "ipv4-addr:value = '198.51.100.25'" in bundle["objects"][0]["pattern"]
+
+
+def test_trigger_feed_sync_requires_admin_key_when_configured(
+    client: TestClient,
+    mock_scheduler: MagicMock,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("ADMIN_SYNC_KEY", "super-secret-key")
+
+    unauthorized = client.post("/api/v1/feeds/otx/sync")
+    assert unauthorized.status_code == 403
+
+    wrong_key = client.post("/api/v1/feeds/otx/sync", headers={"X-Admin-Key": "wrong"})
+    assert wrong_key.status_code == 403
+
+    authorized = client.post("/api/v1/feeds/otx/sync", headers={"X-Admin-Key": "super-secret-key"})
+    assert authorized.status_code == 200
+    mock_scheduler.run_feed_now.assert_called_once_with("otx")

@@ -3,11 +3,29 @@ from typing import Any
 import requests
 
 
+def _get_config_value(key: str, default: str | None = None) -> str | None:
+    """Resolve configuration from environment variables or Streamlit Cloud secrets."""
+    env_val = os.getenv(key)
+    if env_val:
+        return env_val
+    try:
+        import streamlit as st
+
+        secret_val = st.secrets.get(key)
+        if secret_val is not None:
+            return str(secret_val)
+    except Exception:
+        pass
+    return default
+
+
 class ThreatIntelAPIClient:
     """HTTP client communicating with the FastAPI backend for SOC dashboard queries."""
 
-    def __init__(self, base_url: str | None = None) -> None:
-        self.base_url = (base_url or os.getenv("API_URL", "http://127.0.0.1:8000")).rstrip("/")
+    def __init__(self, base_url: str | None = None, admin_key: str | None = None) -> None:
+        resolved_url = base_url or _get_config_value("API_URL", "http://127.0.0.1:8000") or "http://127.0.0.1:8000"
+        self.base_url = resolved_url.rstrip("/")
+        self.admin_key = admin_key if admin_key is not None else _get_config_value("ADMIN_SYNC_KEY")
         self.timeout = 10.0
 
     def check_connection(self) -> bool:
@@ -81,8 +99,16 @@ class ThreatIntelAPIClient:
 
     def trigger_sync(self, provider: str) -> dict[str, Any] | None:
         """Trigger an on-demand feed ingestion sync."""
+        headers: dict[str, str] = {}
+        if self.admin_key:
+            headers["X-Admin-Key"] = self.admin_key
+
         try:
-            resp = requests.post(f"{self.base_url}/api/v1/feeds/{provider.lower()}/sync", timeout=30.0)
+            resp = requests.post(
+                f"{self.base_url}/api/v1/feeds/{provider.lower()}/sync",
+                headers=headers or None,
+                timeout=30.0,
+            )
             if resp.status_code == 200:
                 return resp.json()
         except Exception:
