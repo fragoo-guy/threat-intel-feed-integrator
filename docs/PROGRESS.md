@@ -45,14 +45,14 @@ The project follows this implementation order: schema, feed normalization, inges
 
 ## Current Phase Notes
 
-All 6 project phases plus post-release showcase & cloud-deployment hardening are complete and validated. **48 automated unit/integration tests** pass with a 100% success rate. The project is fully documented, showcased with dark-mode visual demos, containerized, and ready for zero-cost cloud deployment (see `DEPLOYMENT_PLAN.md`).
+All 6 project phases plus post-release showcase & cloud-deployment hardening are complete and validated. **48 automated unit/integration tests** pass with a 100% success rate. The project is fully documented, showcased with dark-mode visual demos, containerized, and ready for zero-cost cloud deployment (see [`DEPLOYMENT_PLAN.md`](DEPLOYMENT_PLAN.md)).
 
 - [x] **Post-Release: Portfolio Showcase, MongoDB Fallback Hardening & Deployment Readiness**
   - Hardened `MongoDBManager` and `IOCRepository` to handle DNS SRV / `ConfigurationError` failures safely and fall back cleanly to the in-memory demo store.
   - Captured dark-mode SOC dashboard walkthrough (`demo.gif`) and screenshots in `.github/assets/` and embedded them in `README.md`.
   - Restored `.github/workflows/ci.yml`, pinned `requests` in `requirements.txt`, configured `.streamlit/config.toml` dark theme, and removed unused `.gitkeep` placeholders.
   - Hardened production deployment boundaries: dynamic `$PORT` + `HEALTHCHECK` in `Dockerfile`, `ADMIN_SYNC_KEY` (`X-Admin-Key`) guard on `POST /api/v1/feeds/{provider}/sync`, `CORS_ORIGINS` env configuration, and Streamlit `st.secrets` support in `dashboard/api_client.py`.
-  - Created zero-cost cloud deployment guide in `DEPLOYMENT_PLAN.md`.
+  - Created zero-cost cloud deployment guide in [`DEPLOYMENT_PLAN.md`](DEPLOYMENT_PLAN.md).
   - Expanded automated test suite to **48 passing tests** (`pytest -v`).
 
 ## Phase Review Gate

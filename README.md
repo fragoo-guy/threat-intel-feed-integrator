@@ -148,7 +148,7 @@ docker compose up -d
 
 ### Option C: Zero-Cost Cloud Deployment (`$0/Month`)
 
-Want to host the API and dashboard publicly on free tiers (MongoDB Atlas `M0` + Render + Streamlit Community Cloud)? Follow the step-by-step guide in [`DEPLOYMENT_PLAN.md`](DEPLOYMENT_PLAN.md).
+Want to host the API and dashboard publicly on free tiers (MongoDB Atlas `M0` + Render + Streamlit Community Cloud)? Follow the step-by-step guide in [`docs/DEPLOYMENT_PLAN.md`](docs/DEPLOYMENT_PLAN.md).
 
 ---
 
@@ -196,13 +196,27 @@ pytest -v
 │   ├── api_client.py    # Decoupled HTTP API client
 │   ├── mitre.py         # MITRE ATT&CK® mapping and Suricata NIDS rule generator
 │   └── app.py           # Streamlit SOC Analyst operations dashboard
+├── docs/
+│   ├── ARCHITECTURE.md    # System data flow, IOC contract, and boundaries
+│   ├── DEPLOYMENT_PLAN.md # Zero-cost live cloud deployment roadmap
+│   ├── PROGRESS.md        # 6-phase engineering lifecycle and review gates
+│   └── TECH_STACK.md      # Technology choices and API quota rules
 ├── tests/               # 48 isolated pytest unit and integration tests
-├── DEPLOYMENT_PLAN.md   # Zero-cost live cloud deployment roadmap
 ├── docker-compose.yml   # Multi-service container orchestration
 ├── Dockerfile           # Optimized Python 3.11 container definition
-├── requirements.txt     # Pinned production dependencies
-└── PROGRESS.md          # 6-phase engineering lifecycle and review gates
+├── LICENSE              # MIT open-source license
+├── pytest.ini           # Pytest configuration
+└── requirements.txt     # Pinned production dependencies
 ```
+
+---
+
+## Project Documentation
+
+- [**Architecture Guide**](docs/ARCHITECTURE.md) — Pipeline design, IOC Pydantic schema, MongoDB indexes, and component boundaries.
+- [**Technology Stack**](docs/TECH_STACK.md) — Tooling decisions, free-tier constraints, and security rules.
+- [**Cloud Deployment Plan**](docs/DEPLOYMENT_PLAN.md) — `$0/Month` production hosting guide (MongoDB Atlas + Render + Streamlit Cloud).
+- [**Engineering Progress**](docs/PROGRESS.md) — Iterative phase validation logs and completion status.
 
 ---
 
