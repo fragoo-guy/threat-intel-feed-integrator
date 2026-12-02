@@ -12,6 +12,19 @@ An enterprise-grade Cyber Threat Intelligence (CTI) Aggregation, Normalization, 
 
 ---
 
+## Live SOC Dashboard Showcase
+
+![Threat Intelligence SOC Dashboard Walkthrough](.github/assets/demo.gif)
+
+### Visual Walkthrough
+
+| Executive Telemetry & Distribution | Live Threat Filtering & Triage | Deep-Dive MITRE ATT&CK & Suricata Rules |
+| :---: | :---: | :---: |
+| ![Executive Dashboard Overview](.github/assets/dashboard-overview.png) | ![Filtered Investigation Grid](.github/assets/filtered-search.png) | ![Indicator Inspector and NIDS Rule](.github/assets/indicator-inspector.png) |
+| *SOC metrics, threat tag breakdown, and full observable grid* | *Real-time sidebar filtering by threat tag, provider, and confidence* | *Corroborating sources, ATT&CK® TTPs, Suricata rules, and STIX 2.1 exports* |
+
+---
+
 ## Architecture Overview
 
 ```mermaid
@@ -151,7 +164,7 @@ docker compose up -d
 
 ## Automated Testing
 
-The platform includes a comprehensive test suite (45 unit and integration tests) verifying domain models, adapters, normalization, deduplication, tagging, API routes, and dashboard utilities with zero live API quota consumption:
+The platform includes a comprehensive test suite (46 unit and integration tests) verifying domain models, adapters, normalization, deduplication, tagging, API routes, and dashboard utilities with zero live API quota consumption:
 
 ```powershell
 pytest -v
@@ -162,7 +175,9 @@ pytest -v
 ## Project Structure
 
 ```text
-├── .github/workflows/   # Automated CI/CD GitHub Actions pipeline
+├── .github/
+│   ├── assets/          # Demo walkthrough GIF and SOC dashboard screenshots
+│   └── workflows/       # Automated CI/CD GitHub Actions pipeline
 ├── app/
 │   ├── api/             # FastAPI routers, endpoints, and dependency injection
 │   ├── db/              # Motor async client, MongoDB repository & indexes
@@ -176,7 +191,7 @@ pytest -v
 │   ├── api_client.py    # Decoupled HTTP API client
 │   ├── mitre.py         # MITRE ATT&CK® mapping and Suricata NIDS rule generator
 │   └── app.py           # Streamlit SOC Analyst operations dashboard
-├── tests/               # 45 isolated pytest unit and integration tests
+├── tests/               # 46 isolated pytest unit and integration tests
 ├── docker-compose.yml   # Multi-service container orchestration
 ├── Dockerfile           # Optimized Python 3.11 container definition
 ├── requirements.txt     # Pinned production dependencies

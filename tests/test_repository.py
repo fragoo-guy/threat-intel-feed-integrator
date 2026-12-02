@@ -101,3 +101,15 @@ def test_repository_get_by_key_found() -> None:
     assert result is not None
     assert result.indicator == "example.com"
     assert result.threat_tags == [ThreatTag.PHISHING]
+
+
+def test_repository_falls_back_to_demo_store_when_db_is_none() -> None:
+    IOCRepository._mongo_online = None
+    repo = IOCRepository(None)
+
+    iocs = run(repo.query_iocs(limit=5))
+    metrics = run(repo.get_metrics())
+
+    assert len(iocs) > 0
+    assert metrics["total_iocs"] >= len(iocs)
+    IOCRepository._mongo_online = None

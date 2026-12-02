@@ -30,12 +30,15 @@ def get_demo_store() -> dict[str, IOC]:
 class IOCRepository:
     _mongo_online: bool | None = None
 
-    def __init__(self, db: AsyncIOMotorDatabase[Any]) -> None:
+    def __init__(self, db: AsyncIOMotorDatabase[Any] | None) -> None:
         self.db = db
-        self.collection: AsyncIOMotorCollection[Any] = db["iocs"]
+        self.collection: AsyncIOMotorCollection[Any] | None = db["iocs"] if db is not None else None
 
     async def _check_mongo_alive(self) -> bool:
         """Quickly check if the MongoDB cluster is reachable; cache the result to prevent timeout delays."""
+        if self.db is None or self.collection is None:
+            IOCRepository._mongo_online = False
+            return False
         # Always assume alive in unit test mocks
         if hasattr(self.db, "_mock_return_value") or type(self.db).__name__ in ("MagicMock", "AsyncMock"):
             return True
